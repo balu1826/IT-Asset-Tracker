@@ -6,7 +6,7 @@ name: Deploy
 on:
   push:
     branches: [main]
-    paths: ['force-app/**', '.github/workflows/deploy.yml']
+    paths: ['force-app/**', 'scripts/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
 
 concurrency:
@@ -48,6 +48,10 @@ jobs:
             --username "$SF_USERNAME" --instance-url "$SF_LOGIN_URL" --alias target --set-default
           rm /tmp/server.key
 
+      - name: Pause the daily reminder job
+        if: env.SF_CONSUMER_KEY != ''
+        run: sf apex run --file scripts/apex/unschedule-jobs.apex
+
       - name: Deploy
         if: env.SF_CONSUMER_KEY != ''
         run: |
@@ -64,3 +68,7 @@ jobs:
           GROUP_ID=$(sf data query --query "SELECT Id FROM Group WHERE DeveloperName = 'IT_Staff'" --json | jq -r '.result.records[0].Id')
           USER_ID=$(sf org display user --json | jq -r '.result.id')
           sf data create record --sobject GroupMember --values "GroupId=$GROUP_ID UserOrGroupId=$USER_ID" || echo "Already a member"
+
+      - name: Schedule the daily reminder job
+        if: env.SF_CONSUMER_KEY != ''
+        run: sf apex run --file scripts/apex/schedule-jobs.apex

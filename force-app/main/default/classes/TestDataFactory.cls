@@ -93,6 +93,22 @@ public class TestDataFactory {
         return request;
     }
 
+    /**
+     * Back-dates the open assignment of an asset so it is overdue by the given number of days.
+     * (Validation stops an expected return date before the assigned date, so tests move both.)
+     */
+    public static void makeOverdue(Id assetId, Integer daysLate) {
+        Asset_Assignment__c open = [
+            SELECT Id
+            FROM Asset_Assignment__c
+            WHERE Asset__c = :assetId AND Returned_Date__c = NULL
+            LIMIT 1
+        ];
+        open.Assigned_Date__c = Date.today().addDays(-daysLate - 30);
+        open.Expected_Return_Date__c = Date.today().addDays(-daysLate);
+        update open;
+    }
+
     private static User newUser(String alias, String lastName) {
         Id profileId = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1].Id;
         String unique = alias + Crypto.getRandomInteger();

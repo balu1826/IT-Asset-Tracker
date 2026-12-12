@@ -23,16 +23,20 @@ private class AssetControllersTest {
     }
 
     private static void assignFirstAssetToRiya(Date expectedReturn) {
+        Boolean overdue = expectedReturn != null && expectedReturn < Date.today();
         System.runAs(TestDataFactory.itAdmin()) {
             AssetLifecycleController.runAction(
                 assets()[0].Id,
                 'ASSIGN',
                 new Map<String, Object>{
                     'employeeId' => String.valueOf(riya().Id),
-                    'expectedReturnDate' => String.valueOf(expectedReturn),
+                    'expectedReturnDate' => overdue || expectedReturn == null ? null : String.valueOf(expectedReturn),
                     'note' => '  '
                 }
             );
+            if (overdue) {
+                TestDataFactory.makeOverdue(assets()[0].Id, expectedReturn.daysBetween(Date.today()));
+            }
         }
     }
 
