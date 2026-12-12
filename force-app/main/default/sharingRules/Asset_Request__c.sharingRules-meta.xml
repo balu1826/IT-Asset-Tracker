@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Share_With_IT_Staff</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IT Staff can edit every record, whoever owns it.</description>
+        <label>Share with IT Staff</label>
+        <sharedTo>
+            <group>IT_Staff</group>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers></allInternalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

@@ -57,3 +57,10 @@ jobs:
       - name: Give the deploying user the System Admin permission set
         if: env.SF_CONSUMER_KEY != ''
         run: sf org assign permset --name ITAT_System_Admin || echo "Already assigned"
+
+      - name: Add the deploying user to the IT Staff group
+        if: env.SF_CONSUMER_KEY != ''
+        run: |
+          GROUP_ID=$(sf data query --query "SELECT Id FROM Group WHERE DeveloperName = 'IT_Staff'" --json | jq -r '.result.records[0].Id')
+          USER_ID=$(sf org display user --json | jq -r '.result.id')
+          sf data create record --sobject GroupMember --values "GroupId=$GROUP_ID UserOrGroupId=$USER_ID" || echo "Already a member"

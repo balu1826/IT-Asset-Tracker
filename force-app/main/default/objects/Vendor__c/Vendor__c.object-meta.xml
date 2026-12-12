@@ -17,7 +17,7 @@
     </nameField>
     <pluralLabel>Vendors</pluralLabel>
     <searchLayouts/>
-    <sharingModel>Read</sharingModel>
+    <sharingModel>ReadWrite</sharingModel>
     <externalSharingModel>Private</externalSharingModel>
     <visibility>Public</visibility>
 </CustomObject>
