@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Lifecycle" icon-name="standard:asset_object">
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template lwc:elseif={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:else>
+                <p class="slds-var-m-bottom_small">
+                    Status: <lightning-badge label={status} class="status-badge"></lightning-badge>
+                </p>
+                <template lwc:if={hasActions}>
+                    <div class="actions">
+                        <template for:each={actions} for:item="action">
+                            <lightning-button
+                                key={action.name}
+                                data-action={action.name}
+                                label={action.label}
+                                variant={action.variant}
+                                disabled={isWorking}
+                                onclick={handleAction}
+                                class="slds-var-m-right_x-small slds-var-m-bottom_x-small"
+                            ></lightning-button>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-color_weak">{noActionsMessage}</p>
+                </template>
+            </template>
+            <template lwc:if={isWorking}>
+                <lightning-spinner alternative-text="Working" size="small"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title={title} icon-name="standard:asset_relationship">
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:elseif={hasAssets}>
+                <ul class="slds-has-dividers_bottom-space">
+                    <template for:each={assets} for:item="asset">
+                        <li key={asset.assetId} class="slds-item held-asset">
+                            <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+                                    <p>
+                                        <a data-id={asset.assetId} onclick={handleOpen}>{asset.assetTag}</a>
+                                        <span class="slds-var-m-left_x-small">{asset.category} · {asset.model}</span>
+                                    </p>
+                                    <p class="slds-text-body_small slds-text-color_weak">
+                                        Condition: {asset.condition} · Warranty: {asset.warrantyStatus}
+                                    </p>
+                                    <template lwc:if={asset.expectedReturnDate}>
+                                        <p class="slds-text-body_small">
+                                            <span class={asset.dueClass}>
+                                                Return by
+                                                <lightning-formatted-date-time
+                                                    value={asset.expectedReturnDate}
+                                                    time-zone="UTC"
+                                                ></lightning-formatted-date-time>
+                                                <template lwc:if={asset.overdue}> (overdue)</template>
+                                            </span>
+                                        </p>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-text-align_right">
+                                    <lightning-button
+                                        label="History"
+                                        data-id={asset.assetId}
+                                        onclick={handleOpen}
+                                        class="slds-var-m-right_x-small"
+                                    ></lightning-button>
+                                    <template lwc:if={isMine}>
+                                        <lightning-button
+                                            label="Report a problem"
+                                            data-id={asset.assetId}
+                                            data-tag={asset.assetTag}
+                                            onclick={handleReport}
+                                        ></lightning-button>
+                                    </template>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template lwc:elseif={assets}>
+                <p class="slds-text-color_weak">{emptyMessage}</p>
+            </template>
+            <template lwc:else>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

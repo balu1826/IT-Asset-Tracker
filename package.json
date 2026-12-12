@@ -1,0 +1,13 @@
+{
+  "name": "it-asset-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "IT asset lifecycle management on Salesforce",
+  "scripts": {
+    "test:unit": "sfdx-lwc-jest --skipApiVersionCheck",
+    "test:unit:coverage": "sfdx-lwc-jest --coverage --skipApiVersionCheck"
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "^7.0.1"
+  }
+}

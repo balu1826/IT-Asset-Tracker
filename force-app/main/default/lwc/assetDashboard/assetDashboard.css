@@ -1,0 +1,30 @@
+.tile {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0.75rem;
+    text-align: left;
+    background: var(--slds-g-color-neutral-base-100, #fff);
+    border: 1px solid var(--slds-g-color-border-base-1, #dddbda);
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+.tile:hover {
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+.tile_alert {
+    border-left: 4px solid var(--slds-g-color-warning-base-60, #fe9339);
+}
+
+.tile-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.tile-label {
+    font-size: 0.75rem;
+    color: var(--slds-g-color-neutral-base-30, #444);
+}

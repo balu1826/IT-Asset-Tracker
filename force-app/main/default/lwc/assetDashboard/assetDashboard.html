@@ -1,0 +1,38 @@
+<template>
+    <template lwc:if={canSee}>
+        <lightning-card title="IT assets" icon-name="standard:dashboard">
+            <div class="slds-var-p-horizontal_medium">
+                <template lwc:if={error}>
+                    <p class="slds-text-color_error">{error}</p>
+                </template>
+                <template lwc:elseif={summary}>
+                    <p class="slds-text-title_caps slds-var-m-bottom_x-small">Needs attention</p>
+                    <div class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-bottom_medium">
+                        <template for:each={alertTiles} for:item="tile">
+                            <div key={tile.key} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-var-p-bottom_x-small">
+                                <button class={tile.className} data-object={tile.objectApiName} onclick={handleOpenList}>
+                                    <span class="tile-number">{tile.total}</span>
+                                    <span class="tile-label">{tile.label}</span>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                    <p class="slds-text-title_caps slds-var-m-bottom_x-small">Assets by status ({summary.totalAssets} total)</p>
+                    <div class="slds-grid slds-wrap slds-gutters_x-small">
+                        <template for:each={statusTiles} for:item="tile">
+                            <div key={tile.key} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-var-p-bottom_x-small">
+                                <button class="tile" data-object="IT_Asset__c" onclick={handleOpenList}>
+                                    <span class="tile-number">{tile.total}</span>
+                                    <span class="tile-label">{tile.label}</span>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+</template>
