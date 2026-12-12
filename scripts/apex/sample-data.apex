@@ -125,6 +125,11 @@ req = new AssetLifecycleService.LifecycleRequest(assets[2].Id, AssetLifecycleSer
 req.condition = 'Good';
 req.note = 'Moved to a new team';
 step.add(req);
+// Kiran also hands back the LG monitor, so there is a used asset in stock
+req = new AssetLifecycleService.LifecycleRequest(assets[12].Id, AssetLifecycleService.Action.RETURN_ASSET);
+req.condition = 'Good';
+req.note = 'Desk move';
+step.add(req);
 // Arjun's MacBook Air goes for repair
 req = new AssetLifecycleService.LifecycleRequest(assets[5].Id, AssetLifecycleService.Action.REPAIR);
 req.vendorId = repairShop.Id;

@@ -1,0 +1,44 @@
+name: Create test users
+
+# Run by hand from the Actions tab (Run workflow) after the first deploy.
+# Creates one login per role (Balu SysAdmin, Balu ITAdmin, Balu Employee). Welcome
+# emails with set-password links go to the deploying user's email. Safe to run twice.
+on:
+  workflow_dispatch:
+
+jobs:
+  users:
+    runs-on: ubuntu-latest
+    env:
+      SF_CONSUMER_KEY: ${{ secrets.SF_CONSUMER_KEY }}
+      SF_USERNAME: ${{ secrets.SF_USERNAME }}
+      SF_JWT_KEY: ${{ secrets.SF_JWT_KEY }}
+      SF_LOGIN_URL: ${{ vars.SF_LOGIN_URL || 'https://login.salesforce.com' }}
+    steps:
+      - name: Check the org connection
+        if: env.SF_CONSUMER_KEY == ''
+        run: |
+          echo "::error::Add SF_CONSUMER_KEY, SF_USERNAME and SF_JWT_KEY secrets first (see docs/org-connection.md)."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli
+
+      - name: Log in to the org (JWT)
+        run: |
+          echo "$SF_JWT_KEY" > /tmp/server.key
+          sf org login jwt --client-id "$SF_CONSUMER_KEY" --jwt-key-file /tmp/server.key \
+            --username "$SF_USERNAME" --instance-url "$SF_LOGIN_URL" --alias target --set-default
+          rm /tmp/server.key
+
+      - name: Create the users and give them their permission sets
+        run: sf apex run --file scripts/apex/create-test-users.apex
+
+      - name: Link the employee login to an Employee record
+        run: sf apex run --file scripts/apex/link-test-employee.apex

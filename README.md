@@ -7,6 +7,22 @@ Built with custom objects, Apex (trigger handler pattern, bulkified, tested),
 Lightning Web Components, Flows, SOQL and DML. Deployed to the org by GitHub
 Actions.
 
+**Docs:** [Architecture](docs/architecture.md) ·
+[Testing with the three logins](docs/testing-guide.md) ·
+[Org connection (JWT)](docs/org-connection.md) ·
+[Interview notes](docs/interview-notes.md)
+
+## Features
+
+- Every asset's full lifecycle, with the allowed moves shown as buttons on the asset page
+- Asset timeline: anyone who can see an asset, including the employee holding
+  it, sees its purchase, owners, repairs and status changes, so it is clear
+  whether it is new or used
+- Assignments with expected return dates, overdue reminders and return condition
+- Asset requests: employees raise them, System Admins approve, IT fulfils
+- Repairs with vendor and cost, warranty status, straight-line book value
+- Daily reminder jobs, 4 reports and an IT Operations dashboard
+
 ## Lifecycle
 
 ```
@@ -50,11 +66,28 @@ lifecycle actions are custom permissions that Apex checks.
 - Every merge to `main` runs `.github/workflows/deploy.yml`.
 - One-time org connection setup: [docs/org-connection.md](docs/org-connection.md).
 - After the first deploy, run **Load sample data** from the Actions tab to get
-  25 demo assets spread across every status (`scripts/apex/sample-data.apex`).
+  25 demo assets spread across every status (`scripts/apex/sample-data.apex`),
+  then **Create test users** for one login per role (see the
+  [testing guide](docs/testing-guide.md)).
 - The deploy also schedules the daily reminder job (7 AM org time). It creates
   a task for IT when a warranty ends in 30 days, and for an overdue loan it
   creates a task and emails the employee (on day 1, then every 7 days).
 
 ## Project layout
 
-Standard SFDX project. Metadata lives in `force-app/main/default`.
+Standard SFDX project.
+
+| Path | Holds |
+| --- | --- |
+| `force-app/main/default/objects` | Objects, fields, validation rules, list views, sharing reasons |
+| `force-app/main/default/classes` | Apex: service, selector, trigger handlers, controllers, batch jobs, tests |
+| `force-app/main/default/triggers` | One logic-free trigger per object |
+| `force-app/main/default/lwc` | Lightning Web Components and their Jest tests |
+| `force-app/main/default/flows` | Record-triggered and screen flows |
+| `force-app/main/default/customMetadata` | The lifecycle rules (`Asset_Transition__mdt`) |
+| `force-app/main/default/permissionsets` | The three roles |
+| `force-app/main/default/reports`, `dashboards` | Reports and the IT Operations dashboard |
+| `scripts/apex` | Sample data, test users and job scheduling scripts |
+| `.github/workflows` | Validate, deploy, sample data and test user workflows |
+
+Run the LWC tests with `npm install` then `npm run test:unit`.
