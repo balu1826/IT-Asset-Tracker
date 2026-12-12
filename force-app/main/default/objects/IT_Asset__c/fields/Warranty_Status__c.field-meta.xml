@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warranty_Status__c</fullName>
+    <label>Warranty Status</label>
+    <formula>IF(ISBLANK(Warranty_End_Date__c), "Unknown",
+  IF(Warranty_End_Date__c &lt; TODAY(), "Expired",
+    IF(Warranty_End_Date__c - TODAY() &lt;= 30, "Expiring Soon", "Active")))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <type>Text</type>
+</CustomField>

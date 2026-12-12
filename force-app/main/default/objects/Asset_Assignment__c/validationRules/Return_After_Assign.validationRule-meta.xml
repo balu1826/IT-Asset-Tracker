@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Return_After_Assign</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISBLANK(Returned_Date__c)), Returned_Date__c &lt; Assigned_Date__c)</errorConditionFormula>
+    <errorDisplayField>Returned_Date__c</errorDisplayField>
+    <errorMessage>Returned Date cannot be before Assigned Date.</errorMessage>
+</ValidationRule>

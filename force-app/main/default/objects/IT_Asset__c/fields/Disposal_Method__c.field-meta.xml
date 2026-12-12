@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disposal_Method__c</fullName>
+    <label>Disposal Method</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Recycled</fullName>
+                <default>false</default>
+                <label>Recycled</label>
+            </value>
+            <value>
+                <fullName>Donated</fullName>
+                <default>false</default>
+                <label>Donated</label>
+            </value>
+            <value>
+                <fullName>Sold</fullName>
+                <default>false</default>
+                <label>Sold</label>
+            </value>
+            <value>
+                <fullName>Destroyed</fullName>
+                <default>false</default>
+                <label>Destroyed</label>
+            </value>
+            <value>
+                <fullName>Returned to Vendor</fullName>
+                <default>false</default>
+                <label>Returned to Vendor</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

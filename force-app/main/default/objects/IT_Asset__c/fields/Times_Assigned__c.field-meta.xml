@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Times_Assigned__c</fullName>
+    <label>Times Assigned</label>
+    <inlineHelpText>How many times this asset has been assigned. 0 means it has never been used.</inlineHelpText>
+    <summaryForeignKey>Asset_Assignment__c.Asset__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <type>Summary</type>
+</CustomField>
