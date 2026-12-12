@@ -58,13 +58,17 @@ public inherited sharing class AssetSelector {
         );
     }
 
-    /** The Employee__c record linked to the running user, or null. */
+    /**
+     * The Employee__c record linked to the running user, or null.
+     * System mode: employees cannot read the User__c field, and the filter is
+     * always the running user's own Id, so this never reveals anyone else's record.
+     */
     public static Employee__c currentEmployee() {
         List<Employee__c> employees = [
             SELECT Id, Name
             FROM Employee__c
             WHERE User__c = :UserInfo.getUserId()
-            WITH USER_MODE
+            WITH SYSTEM_MODE
             LIMIT 1
         ];
         return employees.isEmpty() ? null : employees[0];
