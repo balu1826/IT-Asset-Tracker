@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Group xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>IT Admins and System Admins. Can edit every asset, employee and request.</description>
+    <doesIncludeBosses>false</doesIncludeBosses>
+    <name>IT Staff</name>
+</Group>

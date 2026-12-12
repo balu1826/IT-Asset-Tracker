@@ -1,0 +1,65 @@
+<template>
+    <lightning-card title="Asset lifecycle" icon-name="standard:timeline">
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:elseif={timeline}>
+                <div class="usage slds-box slds-box_x-small slds-var-m-bottom_medium">
+                    <p class="slds-var-m-bottom_x-small">
+                        <span class={usageBadgeClass}>
+                            <lightning-badge label={usage.label} class="usage-badge"></lightning-badge>
+                        </span>
+                        <span class="usage-detail slds-var-m-left_x-small">{usage.detail}</span>
+                    </p>
+                    <dl class="slds-list_horizontal slds-wrap slds-text-body_small">
+                        <dt class="slds-item_label slds-text-color_weak">Condition</dt>
+                        <dd class="slds-item_detail">{asset.Condition__c}</dd>
+                        <dt class="slds-item_label slds-text-color_weak">Purchased</dt>
+                        <dd class="slds-item_detail">
+                            <lightning-formatted-date-time value={asset.Purchase_Date__c} time-zone="UTC"></lightning-formatted-date-time>
+                        </dd>
+                        <dt class="slds-item_label slds-text-color_weak">Warranty</dt>
+                        <dd class="slds-item_detail">{asset.Warranty_Status__c}</dd>
+                    </dl>
+                </div>
+
+                <template lwc:if={hasEvents}>
+                    <ul class="slds-has-dividers_bottom-space">
+                        <template for:each={events} for:item="event">
+                            <li key={event.id} class="slds-item event">
+                                <div class="slds-grid slds-grid_vertical-align-start">
+                                    <lightning-icon icon-name={event.icon} size="x-small" class="slds-var-m-right_small"></lightning-icon>
+                                    <div class="slds-col">
+                                        <p>
+                                            <strong>{event.action}</strong>
+                                            <span class="slds-text-color_weak slds-var-m-left_x-small">{event.move}</span>
+                                        </p>
+                                        <p class="slds-text-body_small slds-text-color_weak">
+                                            <lightning-formatted-date-time
+                                                value={event.when}
+                                                year="numeric"
+                                                month="short"
+                                                day="numeric"
+                                                hour="2-digit"
+                                                minute="2-digit"
+                                            ></lightning-formatted-date-time>
+                                            <template lwc:if={event.by}> · by {event.by}</template>
+                                            <template lwc:if={event.who}> · {event.who}</template>
+                                        </p>
+                                        <template lwc:if={event.note}>
+                                            <p class="slds-text-body_small">{event.note}</p>
+                                        </template>
+                                    </div>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+            </template>
+            <template lwc:else>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

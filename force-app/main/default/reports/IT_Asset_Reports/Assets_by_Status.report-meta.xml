@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>IT_Asset__c.Category__c</field>
+    </columns>
+    <columns>
+        <field>IT_Asset__c.Manufacturer__c</field>
+    </columns>
+    <columns>
+        <field>IT_Asset__c.Model__c</field>
+    </columns>
+    <columns>
+        <field>IT_Asset__c.Current_Assignee__c</field>
+    </columns>
+    <columns>
+        <field>IT_Asset__c.Condition__c</field>
+    </columns>
+    <description>Every asset, grouped by lifecycle status.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>IT_Asset__c.Status__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Assets by Status</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$IT_Asset__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CUST_CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

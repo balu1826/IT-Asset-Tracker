@@ -1,0 +1,82 @@
+<template>
+    <lightning-modal-header label={heading}></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="slds-var-p-around_x-small">
+            <template lwc:if={showEmployee}>
+                <lightning-record-picker
+                    data-field="employeeId"
+                    label="Employee"
+                    placeholder="Search active employees..."
+                    object-api-name="Employee__c"
+                    filter={employeeFilter}
+                    required
+                    onchange={handleRecordChange}
+                ></lightning-record-picker>
+            </template>
+            <template lwc:if={showExpectedReturnDate}>
+                <lightning-input
+                    data-field="expectedReturnDate"
+                    data-validate
+                    type="date"
+                    label="Expected return date"
+                    onchange={handleChange}
+                ></lightning-input>
+            </template>
+            <template lwc:if={showVendor}>
+                <lightning-record-picker
+                    data-field="vendorId"
+                    label="Repair vendor (optional)"
+                    placeholder="Search vendors..."
+                    object-api-name="Vendor__c"
+                    onchange={handleRecordChange}
+                ></lightning-record-picker>
+            </template>
+            <template lwc:if={showCost}>
+                <lightning-input
+                    data-field="cost"
+                    data-validate
+                    type="number"
+                    formatter="currency"
+                    step="0.01"
+                    min="0"
+                    label="Repair cost"
+                    onchange={handleChange}
+                ></lightning-input>
+            </template>
+            <template lwc:if={showCondition}>
+                <lightning-combobox
+                    data-field="condition"
+                    label="Condition"
+                    placeholder="Choose condition"
+                    options={conditionOptions}
+                    onchange={handleChange}
+                ></lightning-combobox>
+            </template>
+            <template lwc:if={showDisposalMethod}>
+                <lightning-combobox
+                    data-field="disposalMethod"
+                    data-validate
+                    label="Disposal method"
+                    placeholder="Choose method"
+                    options={disposalOptions}
+                    required
+                    onchange={handleChange}
+                ></lightning-combobox>
+            </template>
+            <template lwc:if={showNote}>
+                <lightning-textarea
+                    data-field="note"
+                    data-validate
+                    label={noteLabel}
+                    max-length="255"
+                    required={noteRequired}
+                    onchange={handleChange}
+                ></lightning-textarea>
+            </template>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" onclick={handleCancel} class="slds-var-m-right_x-small"></lightning-button>
+        <lightning-button label={config.label} variant={confirmVariant} onclick={handleConfirm}></lightning-button>
+    </lightning-modal-footer>
+</template>

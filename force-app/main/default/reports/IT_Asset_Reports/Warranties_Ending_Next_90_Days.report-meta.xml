@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>IT_Asset__c.Category__c</field>
+    </columns>
+    <columns>
+        <field>IT_Asset__c.Model__c</field>
+    </columns>
+    <columns>
+        <field>IT_Asset__c.Warranty_End_Date__c</field>
+    </columns>
+    <columns>
+        <field>IT_Asset__c.Vendor__c</field>
+    </columns>
+    <columns>
+        <field>IT_Asset__c.Current_Assignee__c</field>
+    </columns>
+    <description>In-service assets whose warranty ends in the next 90 days.</description>
+    <filter>
+        <criteriaItems>
+            <column>IT_Asset__c.Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Retired,Disposed</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Warranties Ending in 90 Days</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$IT_Asset__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>IT_Asset__c.Warranty_End_Date__c</dateColumn>
+        <interval>INTERVAL_NEXT90</interval>
+    </timeFrameFilter>
+</Report>

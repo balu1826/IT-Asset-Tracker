@@ -1,0 +1,74 @@
+name: Deploy
+
+# Deploys force-app to the org when main changes, then assigns the
+# permission sets to the deploying user. Can also be started by hand from
+# the Actions tab (Run workflow).
+on:
+  push:
+    branches: [main]
+    paths: ['force-app/**', 'scripts/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-org
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SF_CONSUMER_KEY: ${{ secrets.SF_CONSUMER_KEY }}
+      SF_USERNAME: ${{ secrets.SF_USERNAME }}
+      SF_JWT_KEY: ${{ secrets.SF_JWT_KEY }}
+      SF_LOGIN_URL: ${{ vars.SF_LOGIN_URL || 'https://login.salesforce.com' }}
+    steps:
+      - name: Org connection not set up yet
+        if: env.SF_CONSUMER_KEY == ''
+        run: |
+          echo "::warning::Not deployed. Add SF_CONSUMER_KEY, SF_USERNAME and SF_JWT_KEY secrets first (see docs/org-connection.md)."
+          exit 0
+
+      - uses: actions/checkout@v4
+        if: env.SF_CONSUMER_KEY != ''
+
+      - uses: actions/setup-node@v4
+        if: env.SF_CONSUMER_KEY != ''
+        with:
+          node-version: 22
+
+      - name: Install Salesforce CLI
+        if: env.SF_CONSUMER_KEY != ''
+        run: npm install --global @salesforce/cli
+
+      - name: Log in to the org (JWT)
+        if: env.SF_CONSUMER_KEY != ''
+        run: |
+          echo "$SF_JWT_KEY" > /tmp/server.key
+          sf org login jwt --client-id "$SF_CONSUMER_KEY" --jwt-key-file /tmp/server.key \
+            --username "$SF_USERNAME" --instance-url "$SF_LOGIN_URL" --alias target --set-default
+          rm /tmp/server.key
+
+      - name: Pause the daily reminder job
+        if: env.SF_CONSUMER_KEY != ''
+        run: sf apex run --file scripts/apex/unschedule-jobs.apex
+
+      - name: Deploy
+        if: env.SF_CONSUMER_KEY != ''
+        run: |
+          if ls force-app/main/default/classes/*.cls >/dev/null 2>&1; then LEVEL=RunLocalTests; else LEVEL=NoTestRun; fi
+          sf project deploy start --source-dir force-app --test-level "$LEVEL" --coverage-formatters text --wait 30
+
+      - name: Give the deploying user the System Admin permission set
+        if: env.SF_CONSUMER_KEY != ''
+        run: sf org assign permset --name ITAT_System_Admin || echo "Already assigned"
+
+      - name: Add the deploying user to the IT Staff group
+        if: env.SF_CONSUMER_KEY != ''
+        run: |
+          GROUP_ID=$(sf data query --query "SELECT Id FROM Group WHERE DeveloperName = 'IT_Staff'" --json | jq -r '.result.records[0].Id')
+          USER_ID=$(sf org display user --json | jq -r '.result.id')
+          sf data create record --sobject GroupMember --values "GroupId=$GROUP_ID UserOrGroupId=$USER_ID" || echo "Already a member"
+
+      - name: Schedule the daily reminder job
+        if: env.SF_CONSUMER_KEY != ''
+        run: sf apex run --file scripts/apex/schedule-jobs.apex
