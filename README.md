@@ -51,8 +51,9 @@ lifecycle actions are custom permissions that Apex checks.
 - One-time org connection setup: [docs/org-connection.md](docs/org-connection.md).
 - After the first deploy, run **Load sample data** from the Actions tab to get
   25 demo assets spread across every status (`scripts/apex/sample-data.apex`).
-- The deploy also schedules the daily reminder emails (7 AM org time):
-  warranties ending in 30 days go to IT staff, overdue loans go to the employee.
+- The deploy also schedules the daily reminder job (7 AM org time). It creates
+  a task for IT when a warranty ends in 30 days, and for an overdue loan it
+  creates a task and emails the employee (on day 1, then every 7 days).
 
 ## Project layout
 
