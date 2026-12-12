@@ -118,7 +118,8 @@ public class TestDataFactory {
             Email = alias + '@example.com',
             Username = unique + '@itat-test.example.com',
             ProfileId = profileId,
-            TimeZoneSidKey = 'America/Los_Angeles',
+            // same time zone as the user running the tests, so Date.today() agrees inside and outside runAs
+            TimeZoneSidKey = UserInfo.getTimeZone().getID(),
             LocaleSidKey = 'en_US',
             EmailEncodingKey = 'UTF-8',
             LanguageLocaleKey = 'en_US'
