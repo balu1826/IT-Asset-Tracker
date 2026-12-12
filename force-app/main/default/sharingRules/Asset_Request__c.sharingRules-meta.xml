@@ -9,7 +9,7 @@
             <group>IT_Staff</group>
         </sharedTo>
         <sharedFrom>
-            <allInternalUsers></allInternalUsers>
+            <allInternalUsers/>
         </sharedFrom>
     </sharingOwnerRules>
 </SharingRules>

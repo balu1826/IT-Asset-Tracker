@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Is_Overdue__c</fullName>
-    <label>Is Overdue</label>
     <formula>AND(ISBLANK(Returned_Date__c), NOT(ISBLANK(Expected_Return_Date__c)), Expected_Return_Date__c &lt; TODAY())</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is Overdue</label>
     <type>Checkbox</type>
 </CustomField>

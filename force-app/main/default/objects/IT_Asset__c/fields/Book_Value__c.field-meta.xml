@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Book_Value__c</fullName>
-    <label>Book Value</label>
-    <inlineHelpText>Straight-line depreciation from purchase cost over the useful life.</inlineHelpText>
     <formula>IF(OR(ISBLANK(Purchase_Cost__c), ISBLANK(Purchase_Date__c), BLANKVALUE(Useful_Life_Months__c, 0) &lt;= 0), NULL,
   MAX(0, Purchase_Cost__c * (1 - ((TODAY() - Purchase_Date__c) / 30.4375) / Useful_Life_Months__c)))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Straight-line depreciation from purchase cost over the useful life.</inlineHelpText>
+    <label>Book Value</label>
     <precision>16</precision>
     <scale>2</scale>
     <type>Currency</type>

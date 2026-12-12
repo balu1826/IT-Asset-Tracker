@@ -3,7 +3,7 @@
     <fullName>Purchase_Cost__c</fullName>
     <label>Purchase Cost</label>
     <precision>16</precision>
-    <scale>2</scale>
     <required>false</required>
+    <scale>2</scale>
     <type>Currency</type>
 </CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Only_Approvers_Decide</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISCHANGED(Status__c), OR(ISPICKVAL(Status__c, "Approved"), ISPICKVAL(Status__c, "Rejected")), NOT($Permission.ITAT_Approve_Requests))</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Only a System Admin can approve or reject a request.</errorMessage>
+</ValidationRule>

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Current_Assignee__c</fullName>
-    <label>Current Assignee</label>
-    <inlineHelpText>Set automatically when the asset is assigned or returned.</inlineHelpText>
-    <referenceTo>Employee__c</referenceTo>
-    <relationshipName>Assigned_Assets</relationshipName>
-    <relationshipLabel>Assigned Assets</relationshipLabel>
-    <required>false</required>
     <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Set automatically when the asset is assigned or returned.</inlineHelpText>
+    <label>Current Assignee</label>
+    <referenceTo>Employee__c</referenceTo>
+    <relationshipLabel>Assigned Assets</relationshipLabel>
+    <relationshipName>Assigned_Assets</relationshipName>
+    <required>false</required>
     <type>Lookup</type>
 </CustomField>

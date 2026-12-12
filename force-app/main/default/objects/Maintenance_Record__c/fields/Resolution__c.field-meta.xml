@@ -3,6 +3,6 @@
     <fullName>Resolution__c</fullName>
     <label>Resolution</label>
     <length>5000</length>
-    <visibleLines>4</visibleLines>
     <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
 </CustomField>

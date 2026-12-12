@@ -3,8 +3,8 @@
     <fullName>Changed_By__c</fullName>
     <label>Changed By</label>
     <referenceTo>User</referenceTo>
-    <relationshipName>Asset_History_Changes</relationshipName>
     <relationshipLabel>Asset History Changes</relationshipLabel>
+    <relationshipName>Asset_History_Changes</relationshipName>
     <required>false</required>
     <type>Lookup</type>
 </CustomField>

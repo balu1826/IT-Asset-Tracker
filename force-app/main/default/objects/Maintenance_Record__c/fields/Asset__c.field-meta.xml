@@ -3,10 +3,10 @@
     <fullName>Asset__c</fullName>
     <label>Asset</label>
     <referenceTo>IT_Asset__c</referenceTo>
-    <relationshipName>Maintenance_Records</relationshipName>
     <relationshipLabel>Maintenance Records</relationshipLabel>
+    <relationshipName>Maintenance_Records</relationshipName>
     <relationshipOrder>0</relationshipOrder>
     <reparentableMasterDetail>false</reparentableMasterDetail>
-    <writeRequiresMasterRead>true</writeRequiresMasterRead>
     <type>MasterDetail</type>
+    <writeRequiresMasterRead>true</writeRequiresMasterRead>
 </CustomField>

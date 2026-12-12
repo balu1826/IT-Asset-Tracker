@@ -3,6 +3,6 @@
     <fullName>Justification__c</fullName>
     <label>Justification</label>
     <length>2000</length>
-    <visibleLines>4</visibleLines>
     <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
 </CustomField>

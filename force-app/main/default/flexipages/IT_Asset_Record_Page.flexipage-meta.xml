@@ -87,6 +87,9 @@
                     <name>actionNames</name>
                     <valueList>
                         <valueListItems>
+                            <value>IT_Asset__c.Return_Asset</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>

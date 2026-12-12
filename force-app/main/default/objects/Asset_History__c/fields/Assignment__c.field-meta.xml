@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Assignment__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
     <label>Assignment</label>
     <referenceTo>Asset_Assignment__c</referenceTo>
-    <relationshipName>History</relationshipName>
     <relationshipLabel>History</relationshipLabel>
+    <relationshipName>History</relationshipName>
     <required>false</required>
-    <deleteConstraint>SetNull</deleteConstraint>
     <type>Lookup</type>
 </CustomField>

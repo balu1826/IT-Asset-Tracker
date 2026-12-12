@@ -3,7 +3,7 @@
     <fullName>Cost__c</fullName>
     <label>Cost</label>
     <precision>16</precision>
-    <scale>2</scale>
     <required>false</required>
+    <scale>2</scale>
     <type>Currency</type>
 </CustomField>

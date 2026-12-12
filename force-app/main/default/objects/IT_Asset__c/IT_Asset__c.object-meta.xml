@@ -10,6 +10,7 @@
     <enableSearch>true</enableSearch>
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>Private</externalSharingModel>
     <label>IT Asset</label>
     <nameField>
         <label>Asset Tag</label>
@@ -19,6 +20,5 @@
     <pluralLabel>IT Assets</pluralLabel>
     <searchLayouts/>
     <sharingModel>Private</sharingModel>
-    <externalSharingModel>Private</externalSharingModel>
     <visibility>Public</visibility>
 </CustomObject>

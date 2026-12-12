@@ -10,6 +10,7 @@
     <enableSearch>true</enableSearch>
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
     <label>Maintenance Record</label>
     <nameField>
         <label>Maintenance Number</label>
@@ -19,6 +20,5 @@
     <pluralLabel>Maintenance Records</pluralLabel>
     <searchLayouts/>
     <sharingModel>ControlledByParent</sharingModel>
-    <externalSharingModel>ControlledByParent</externalSharingModel>
     <visibility>Public</visibility>
 </CustomObject>
